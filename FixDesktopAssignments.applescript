@@ -19,8 +19,8 @@
 -- Dock (hover a Dock icon, or check the app's name in the Force Quit
 -- Applications window -- Option-Cmd-Esc -- to be sure).
 
-property targetApps : {"WhatsApp", "Messages", "Notes", "iTerm2"}
-property startupDelay : 45 -- seconds to wait after login before touching anything
+property targetApps : {"WhatsApp", "Messages", "Notes", "iTerm2", "Finder"}
+property startupDelay : 0 -- 45 -- seconds to wait after login before touching anything
 property perAppSettleDelay : 2.5 -- seconds to let a freshly-launched app's Dock tile settle
 property menuDelay : 0.6 -- seconds between menu interactions, so the Dock keeps up
 
@@ -39,11 +39,11 @@ on fixAssignment(appName)
 		-- currently running, so make sure each one is open first.
 		tell application appName to activate
 		delay perAppSettleDelay
-
+		
 		my toggleAssign(appName, "None")
 		delay menuDelay
 		my toggleAssign(appName, "All Desktops")
-
+		
 		my logMessage("OK: " & appName & " reset to All Desktops")
 	on error errMsg
 		my logMessage("FAILED: " & appName & " -> " & errMsg)
